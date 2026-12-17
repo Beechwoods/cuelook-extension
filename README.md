@@ -1,14 +1,31 @@
 # CueLook
 
-CueLook is a read-only macOS Quick Look extension and companion app. Both executables contain Apple silicon (arm64) and Intel (x86_64) code and target macOS 13 Ventura or later.
+CueLook is a read-only macOS Quick Look extension and companion app for previewing CUE sheets, m-TAGS and Markdown files in Finder.
+
+**[Download the latest CueLook release (universal ZIP)](https://github.com/Beechwoods/cuelook-extension/releases/latest/download/CueLook-universal.zip)**
+
+Requires macOS 13 Ventura or later on Apple silicon or Intel.
+
+## Install CueLook
+
+1. Double-click `CueLook-universal.zip` to extract it.
+2. Move **CueLook.app** to **Applications** or your home Applications folder. Keep the extension inside the app.
+3. Double-click **CueLook.app** to open it once. You can then close the companion app.
+
+### If macOS blocks CueLook
+
+The download is ad hoc signed and hasn’t been notarized by Apple. If macOS says it can’t verify the developer or check CueLook for malicious software, only proceed if you trust the source and are confident the download hasn’t been altered. **If macOS says the app is damaged or will harm your Mac, stop and don’t open it.**
+
+1. Dismiss the warning, then go to **Apple menu → System Settings → Privacy & Security**.
+2. Scroll down to **Security** and find the message about **CueLook**. Click **Open Anyway**. If you see **Open** first, click it to reveal **Open Anyway**.
+3. Authenticate if prompted and confirm that you want to open CueLook.
+
+The option is available for about an hour after you try to open the app. If it’s missing, try opening CueLook again and return to **Privacy & Security**. See [Apple’s guidance on opening apps safely](https://support.apple.com/en-us/102445) or [build CueLook from source](#build-and-verify).
 
 ## Use in Finder
 
-1. On a new Mac, extract `CueLook-universal.zip`, put the whole **CueLook.app** in Applications or your home Applications folder, and open it once. Keep the extension inside the app.
-2. Select a file in Finder and press **Space**. If necessary, search System Settings for **Quick Look** and enable **CueLook**. You can close the companion app.
-3. Use **Source** to inspect the text. The disclosure arrows show sheet and track metadata. Some compact preview hosts restrict interaction. The app also offers **Choose File…** and **Try a Sample**.
-
-The default build uses an ad hoc signature for local use. It has no Developer ID signature or notarization. macOS may block a copy downloaded onto another Mac. You can build locally from source there. The build script also accepts a `CODESIGN_IDENTITY` for signing. It never uploads anything or requests notarization.
+1. Select a supported file in Finder and press **Space**. If necessary, search System Settings for **Quick Look** and enable **CueLook**.
+2. Use **Source** to inspect the text. The disclosure arrows show sheet and track metadata. Some compact preview hosts restrict interaction. The app also offers **Choose File…** and **Try a Sample**.
 
 ## What you can preview
 
@@ -21,6 +38,8 @@ The sandbox grants read-only access to selected files. CueLook does not open ref
 For malformed or unusually complex data, CueLook displays source where possible. Markdown formatting is limited to 512 KiB. The music view supports up to 5,000 tracks subject to field and expansion limits. For files larger than 2 MiB, the preview shows the first 256 KiB of source.
 
 ## Build and verify
+
+The build script uses an ad hoc signature by default and accepts a `CODESIGN_IDENTITY` for signing. It never uploads anything or requests notarization.
 
 Run these commands in this folder with Xcode and a macOS SDK that supports both target architectures. No package downloads are needed.
 
