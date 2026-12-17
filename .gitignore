@@ -1,0 +1,6 @@
+/build/
+.DS_Store
+._*
+
+# Personal deployment script with local SSH details
+/install-on-macbook.command

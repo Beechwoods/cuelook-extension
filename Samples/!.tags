@@ -1,0 +1,17 @@
+[
+  {
+    "@": "Room Tone.cue|1",
+    "ALBUM": "Room Tone",
+    "ALBUM ARTIST": "Juniper Quartet",
+    "ARTIST": "Juniper Quartet",
+    "GENRE": "Contemporary Jazz",
+    "DATE": "2025",
+    "TRACKNUMBER": "01",
+    "TITLE": "First Light",
+    "DURATION": "267.13"
+  },
+  {"@": "Room Tone.cue|2", "TRACKNUMBER": "02", "TITLE": "In the Round", "DURATION": "285.57"},
+  {"@": "Room Tone.cue|3", "TRACKNUMBER": "03", "TITLE": "Northbound", "ARTIST": ["Juniper Quartet", "Ella Lake"], "DURATION": "269.57"},
+  {"@": "Room Tone.cue|4", "TRACKNUMBER": "04", "TITLE": "Window Seat", "ARTIST": "Juniper Quartet", "DURATION": "260.72"},
+  {"@": "Room Tone.cue|5", "TRACKNUMBER": "05", "TITLE": "The Long Way Home", "DURATION": "308"}
+]

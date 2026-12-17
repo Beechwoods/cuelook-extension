@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key><string>uk.nickhodges.CueLook</string>
+    <key>CFBundleName</key><string>CueLook</string>
+    <key>CFBundleExecutable</key><string>CueLook</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleIconFile</key><string>CueLook.icns</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>CFBundleShortVersionString</key><string>1.0</string>
+    <key>CFBundleDevelopmentRegion</key><string>en</string>
+    <key>LSMinimumSystemVersion</key><string>13.0</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>UTImportedTypeDeclarations</key>
+    <array>
+        <dict>
+            <key>UTTypeIdentifier</key><string>uk.nickhodges.cuelook.cue-sheet</string>
+            <key>UTTypeDescription</key><string>CUE Sheet</string>
+            <key>UTTypeConformsTo</key><array><string>public.plain-text</string></array>
+            <key>UTTypeTagSpecification</key><dict>
+                <key>public.filename-extension</key><array><string>cue</string></array>
+            </dict>
+        </dict>
+        <dict>
+            <key>UTTypeIdentifier</key><string>uk.nickhodges.cuelook.mtags</string>
+            <key>UTTypeDescription</key><string>m-TAGS Metadata</string>
+            <key>UTTypeConformsTo</key><array><string>public.json</string></array>
+            <key>UTTypeTagSpecification</key><dict>
+                <key>public.filename-extension</key>
+                <array><string>tags</string><string>mtags</string><string>m-tags</string></array>
+            </dict>
+        </dict>
+        <dict>
+            <key>UTTypeIdentifier</key><string>net.daringfireball.markdown</string>
+            <key>UTTypeDescription</key><string>Markdown</string>
+            <key>UTTypeConformsTo</key><array><string>public.plain-text</string></array>
+            <key>UTTypeTagSpecification</key><dict>
+                <key>public.filename-extension</key><array><string>md</string><string>markdown</string></array>
+                <key>public.mime-type</key><string>text/markdown</string>
+            </dict>
+        </dict>
+        <dict>
+            <key>UTTypeIdentifier</key><string>uk.nickhodges.cuelook.markdown</string>
+            <key>UTTypeDescription</key><string>Markdown</string>
+            <key>UTTypeConformsTo</key><array><string>net.daringfireball.markdown</string></array>
+            <key>UTTypeTagSpecification</key><dict>
+                <key>public.filename-extension</key>
+                <array><string>mdown</string><string>mkd</string><string>mkdn</string><string>mdwn</string></array>
+            </dict>
+        </dict>
+    </array>
+</dict>
+</plist>
