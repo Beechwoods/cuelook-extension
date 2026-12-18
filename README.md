@@ -29,9 +29,29 @@ The option is available for about an hour after you try to open the app. If it�
 
 ## What you can preview
 
-- **CUE** (`.cue`, including `!.flac.cue`) shows the album, performer, file references and original INDEX 01 minute, second and frame values. Expand a track for pregaps, additional indexes and flags.
-- **m-TAGS** (`.tags`, `.mtags`, `.m-tags`) reads JSON arrays. Each row inherits metadata from earlier rows. Empty arrays clear values. A row needs its own `@` reference to become a track. Subsong selectors, multiple artists, disc numbers, declared durations and custom fields remain available. BBEdit can assign its ctags type to `.tags`, so CueLook also handles that identifier and shows non-music indexes as text.
-- **Markdown** (`.md`, `.markdown`, `.mdown`, `.mkd`, `.mkdn`, `.mdwn`) uses native text with headings, emphasis, lists, quotes, code, simple tables and web links. Image descriptions stand in for images. HTML stays inert.
+These screenshots show the Quick Look extension displaying the [sample files](Samples) included with CueLook. Choose **Try a Sample** in the companion app to explore them.
+
+### CUE sheets
+
+For `.cue` files (including `!.flac.cue`), CueLook shows the album, performer, referenced audio files and each track’s original INDEX 01 time in minutes, seconds and frames. Expand a track to see pregaps, additional indexes and flags.
+
+![Room Tone CUE sheet with five tracks and their INDEX 01 start times](docs/screenshots/cue.png)
+
+### m-TAGS
+
+For `.tags`, `.mtags` and `.m-tags` files, CueLook shows each track’s file reference, subsong selector and declared duration when available. Expand a track to inspect multiple artists, disc numbers and custom fields.
+
+![Room Tone m-TAGS track list with CUE subsong selectors, guest artist credits and durations](docs/screenshots/mtags.png)
+
+### Markdown
+
+CueLook displays `.md`, `.markdown`, `.mdown`, `.mkd`, `.mkdn` and `.mdwn` files as native text with headings, emphasis, lists, quotes, code, simple tables and web links. Image descriptions stand in for images. HTML stays inert.
+
+![Room Tone session notes with a block quote, a bulleted list and a code block of track references](docs/screenshots/markdown.png)
+
+## File handling and limits
+
+CueLook reads m-TAGS as JSON arrays. Each row inherits metadata from earlier rows. Empty arrays clear values. A row needs its own `@` reference to become a track. BBEdit can assign its ctags type to `.tags`, so CueLook also handles that identifier and shows non-music indexes as text.
 
 The sandbox grants read-only access to selected files. CueLook does not open referenced audio, resolve paths from tags, fetch images or write to the documents. It doesn't request default editor status. Input supports UTF-8, BOM-marked UTF-16 and UTF-32, and a Western legacy encoding fallback.
 
