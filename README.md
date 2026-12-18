@@ -8,19 +8,15 @@ Requires macOS 13 Ventura or later on Apple silicon or Intel.
 
 ## Install CueLook
 
+CueLook v1.1 is signed with Developer ID and notarised by Apple. The notarisation ticket is attached to the app.
+
 1. Double-click `CueLook-universal.zip` to extract it.
 2. Move **CueLook.app** to **Applications** or your home Applications folder. Keep the extension inside the app.
-3. Double-click **CueLook.app** to open it once. You can then close the companion app.
+3. Double-click **CueLook.app** to open it once. If macOS asks you to confirm that you downloaded it, click **Open**. You can then close the companion app.
 
-### If macOS blocks CueLook
+**Upgrading from v1.0?** Quit CueLook and replace the old app. The app and extension have new bundle identifiers, so keeping both versions can leave two Quick Look extensions registered. Check that CueLook is enabled in System Settings after opening v1.1.
 
-The download is ad hoc signed and hasn’t been notarized by Apple. If macOS says it can’t verify the developer or check CueLook for malicious software, only proceed if you trust the source and are confident the download hasn’t been altered. **If macOS says the app is damaged or will harm your Mac, stop and don’t open it.**
-
-1. Dismiss the warning, then go to **Apple menu → System Settings → Privacy & Security**.
-2. Scroll down to **Security** and find the message about **CueLook**. Click **Open Anyway**. If you see **Open** first, click it to reveal **Open Anyway**.
-3. Authenticate if prompted and confirm that you want to open CueLook.
-
-The option is available for about an hour after you try to open the app. If it’s missing, try opening CueLook again and return to **Privacy & Security**. See [Apple’s guidance on opening apps safely](https://support.apple.com/en-us/102445) or [build CueLook from source](#build-and-verify).
+If macOS says it can’t verify CueLook or the app is damaged, stop and download a fresh copy from the [latest release](https://github.com/Beechwoods/cuelook-extension/releases/latest). You can compare the ZIP’s SHA-256 checksum with the one in the release notes. See [Apple’s guidance on opening apps safely](https://support.apple.com/en-us/102445).
 
 ## Use in Finder
 

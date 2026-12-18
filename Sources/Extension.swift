@@ -22,7 +22,7 @@ final class PreviewViewController: NSViewController, QLPreviewingController {
         try Task.checkCancellation()
         host.rootView = AnyView(Preview(document: document).id(document.id))
         // Keep routing diagnostics independent of file names, paths and contents.
-        let log = Logger(subsystem: "uk.nickhodges.CueLook.Preview", category: "Rendering")
+        let log = Logger(subsystem: "com.weneedanark.cuelook.preview", category: "Rendering")
         switch document.content {
         case .music: log.info("Prepared \(document.format.rawValue, privacy: .public) track list")
         case .markdown: log.info("Prepared Markdown preview")

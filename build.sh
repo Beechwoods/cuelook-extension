@@ -1,6 +1,11 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
+identity=${CODESIGN_IDENTITY:--}
+signing=(--sign "$identity" --options runtime)
+if [[ "$identity" == "Developer ID Application:"* ]]; then
+  signing+=(--timestamp)
+fi
 app=build/CueLook.app
 plugin="$app/Contents/PlugIns/CueLookPreview.appex"
 cache="$PWD/build/cache"
@@ -29,7 +34,7 @@ bundle() {
   xcrun lipo -create "build/$binary-arm64" "build/$binary-x86_64" -output "$executable"
   xcrun lipo "$executable" -verify_arch arm64
   xcrun lipo "$executable" -verify_arch x86_64
-  codesign --force --options runtime --sign "${CODESIGN_IDENTITY:--}" \
+  codesign --force "${signing[@]}" \
     --entitlements Resources/ReadOnly.entitlements "$destination"
   codesign --verify --all-architectures --strict "$destination"
   file "$executable"
