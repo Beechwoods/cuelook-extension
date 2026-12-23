@@ -14,7 +14,7 @@ struct CueLookApp: App {
 
 struct Home: View {
     @State private var document: PreviewDocument?
-    @State private var loading = false
+    @State private var loadID: UUID?
     @State private var error: String?
 
     var body: some View {
@@ -61,8 +61,13 @@ struct Home: View {
         }
         .padding(document == nil ? 25 : 0)
         .frame(minWidth: 485, maxWidth: .infinity, minHeight: 400, maxHeight: .infinity)
-        .disabled(loading)
-        .overlay { if loading { ProgressView() } }
+        .navigationTitle(document?.filename ?? "CueLook")
+        .onOpenURL { url in
+            guard url.isFileURL else { return }
+            show(url)
+        }
+        .disabled(loadID != nil)
+        .overlay { if loadID != nil { ProgressView() } }
         .alert("Couldn’t preview file", isPresented: Binding(get: { error != nil }, set: { _ in error = nil })) {
             Button("OK") { error = nil }
         } message: { Text(error ?? "") }
@@ -80,14 +85,20 @@ struct Home: View {
     }
 
     private func show(_ url: URL) {
-        loading = true
+        // Finder can send another open event while the previous file is loading.
+        let id = UUID()
+        loadID = id
+        error = nil
         Task {
-            defer { loading = false }
+            defer { if loadID == id { loadID = nil } }
             do {
-                document = try await Task.detached(priority: .userInitiated) {
+                let result = try await Task.detached(priority: .userInitiated) {
                     try PreviewDocument.load(url)
                 }.value
-            } catch { self.error = error.localizedDescription }
+                if loadID == id { document = result }
+            } catch {
+                if loadID == id { self.error = error.localizedDescription }
+            }
         }
     }
 }

@@ -8,13 +8,13 @@ Requires macOS 13 Ventura or later on Apple silicon or Intel.
 
 ## Install CueLook
 
-CueLook v1.1 is signed with Developer ID and notarised by Apple. The notarisation ticket is attached to the app.
+CueLook v1.2 is signed with Developer ID and notarised by Apple. The notarisation ticket is attached to the app.
 
 1. Double-click `CueLook-universal.zip` to extract it.
 2. Move **CueLook.app** to **Applications** or your home Applications folder. Keep the extension inside the app.
 3. Double-click **CueLook.app** to open it once. If macOS asks you to confirm that you downloaded it, click **Open**. You can then close the companion app.
 
-**Upgrading from v1.0?** Quit CueLook and replace the old app. The app and extension have new bundle identifiers, so keeping both versions can leave two Quick Look extensions registered. Check that CueLook is enabled in System Settings after opening v1.1.
+**Upgrading?** Quit CueLook and replace the old app. Keep only one copy, especially if you’re upgrading from v1.0, since the bundle identifiers changed in v1.1.
 
 If macOS says it can’t verify CueLook or the app is damaged, stop and download a fresh copy from the [latest release](https://github.com/Beechwoods/cuelook-extension/releases/latest). You can compare the ZIP’s SHA-256 checksum with the one in the release notes. See [Apple’s guidance on opening apps safely](https://support.apple.com/en-us/102445).
 
@@ -22,6 +22,12 @@ If macOS says it can’t verify CueLook or the app is damaged, stop and download
 
 1. Select a supported file in Finder and press **Space**. If necessary, search System Settings for **Quick Look** and enable **CueLook**.
 2. Use **Source** to inspect the text. The disclosure arrows show sheet and track metadata. Some compact preview hosts restrict interaction. The app also offers **Choose File…** and **Try a Sample**.
+
+### Open With and double-click in v1.2
+
+Control-click a CUE sheet, m-TAGS file or Markdown document and choose **Open With → CueLook**. CueLook displays the file in its read-only window. Opening another file replaces the current preview.
+
+To use CueLook on double-click, select a file and press **⌘I**. Under **Open with**, choose **CueLook**, click **Change All…** and confirm. Repeat for each file type you want to associate. This affects all files of that type, including code indexes if they share the `.tags` type. You can switch back the same way.
 
 ## What you can preview
 
@@ -49,7 +55,7 @@ CueLook displays `.md`, `.markdown`, `.mdown`, `.mkd`, `.mkdn` and `.mdwn` files
 
 CueLook reads m-TAGS as JSON arrays. Each row inherits metadata from earlier rows. Empty arrays clear values. A row needs its own `@` reference to become a track. BBEdit can assign its ctags type to `.tags`, so CueLook also handles that identifier and shows non-music indexes as text.
 
-The sandbox grants read-only access to selected files. CueLook does not open referenced audio, resolve paths from tags, fetch images or write to the documents. It doesn't request default editor status. Input supports UTF-8, BOM-marked UTF-16 and UTF-32, and a Western legacy encoding fallback.
+The sandbox grants read-only access to selected files. CueLook does not open referenced audio, resolve paths from tags, fetch images or write to the documents. Installing CueLook leaves your existing file associations in place. Input supports UTF-8, BOM-marked UTF-16 and UTF-32, and a Western legacy encoding fallback.
 
 For malformed or unusually complex data, CueLook displays source where possible. Markdown formatting is limited to 512 KiB. The music view supports up to 5,000 tracks subject to field and expansion limits. For files larger than 2 MiB, the preview shows the first 256 KiB of source.
 
