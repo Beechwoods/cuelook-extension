@@ -24,6 +24,7 @@ func testMarkdown() throws {
     | Key | Value | Unit |
     | --- | --- | --- |
     | Example | | ms |
+    | | **One** and *two* | |
 
     [Safe](https://example.org) [Local](file:///tmp/no) [Script](javascript:alert%281%29)
     ![Cover](https://example.org/picture.jpg) ![](file:///tmp/no)
@@ -53,8 +54,18 @@ func testMarkdown() throws {
     precondition(string.contains("▏\u{2002}Quoted"))
     precondition(string.contains("let number = 42\n    indented"))
     precondition((attribute(.font, at: "let number") as? NSFont)?.isFixedPitch == true)
-    precondition(string.contains("Key  │  Value  │  Unit"))
-    precondition(string.contains("Example  │    │  ms"))
+    func cell(at text: String) -> NSTextTableBlock {
+        let style = attribute(.paragraphStyle, at: text) as! NSParagraphStyle
+        return style.textBlocks.first as! NSTextTableBlock
+    }
+    let key = cell(at: "Key")
+    let unit = cell(at: "ms")
+    precondition(key.table.numberOfColumns == 3 && key.startingRow == 0 && key.startingColumn == 0)
+    precondition(unit.table === key.table && unit.startingRow == 1 && unit.startingColumn == 2)
+    precondition(key.backgroundColor != nil && unit.backgroundColor == nil)
+    precondition(string.contains("Key\nValue\nUnit\nExample\n\nms\n\nOne and two\n\nSafe"))
+    precondition(cell(at: "One").startingColumn == 1 && cell(at: "One") === cell(at: "two"))
+    precondition((attribute(.paragraphStyle, at: "Safe") as? NSParagraphStyle)?.textBlocks.isEmpty == true)
     precondition((attribute(.link, at: "Safe") as? URL)?.host == "example.org")
     precondition(attribute(.link, at: "Local") == nil)
     precondition(attribute(.link, at: "Script") == nil)

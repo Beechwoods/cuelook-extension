@@ -58,6 +58,7 @@ enum Markdown {
     }
 
     private struct TableCell {
+        let tableID: Int
         let rowID: Int
         let column: Int
         let columnCount: Int
@@ -67,6 +68,7 @@ enum Markdown {
             guard components.count >= 3, case .tableCell(let column) = components[0].kind,
                   case .table(let columns) = components[2].kind,
                   columns.indices.contains(column) else { return nil }
+            self.tableID = components[2].identity
             self.rowID = components[1].identity
             self.column = column
             self.columnCount = columns.count
@@ -93,6 +95,11 @@ enum Markdown {
         private var codeBlock = false
         private var muted = false
         private var seenListItems: Set<Int> = []
+        private var table = NSTextTable()
+        private var tableID: Int?
+        private var row = 0
+        private var column = 0
+        private var cellCount = 0
         private var cell: TableCell?
         private var fonts: [Typography: NSFont] = [:]
 
@@ -113,9 +120,22 @@ enum Markdown {
                 blockID = nextID
             }
             if let nextCell {
-                let separators = nextCell.column - (cell?.column ?? 0)
-                if separators > 0 { appendSeparators(separators) }
-                cell = nextCell
+                if cell == nil {
+                    cellCount += nextCell.columnCount
+                    guard cellCount <= 24_000 else { throw RenderError.documentTooComplex }
+                    if tableID != nextCell.tableID {
+                        tableID = nextCell.tableID
+                        table = NSTextTable()
+                        table.numberOfColumns = nextCell.columnCount
+                        table.setContentWidth(100, type: .percentageValueType)
+                        table.collapsesBorders = true
+                        row = 0
+                    }
+                    cell = nextCell
+                    column = 0
+                    startCell(header: nextCell.isHeader)
+                }
+                advance(to: nextCell.column, in: nextCell)
             }
 
             let inline = run.inlinePresentationIntent ?? []
@@ -153,9 +173,35 @@ enum Markdown {
             output.append(NSAttributedString(string: value, attributes: attributes))
         }
 
+        private mutating func startCell(header: Bool) {
+            let block = NSTextTableBlock(table: table, startingRow: row, rowSpan: 1,
+                                        startingColumn: column, columnSpan: 1)
+            block.setWidth(5, type: .absoluteValueType, for: .padding)
+            block.setWidth(1, type: .absoluteValueType, for: .border)
+            block.setBorderColor(.separatorColor)
+            if header { block.backgroundColor = .quaternaryLabelColor }
+            let paragraph = NSMutableParagraphStyle()
+            paragraph.textBlocks = [block]
+            paragraph.lineSpacing = 2
+            blockStyle = paragraph
+        }
+
+        // Foundation can skip empty cells. Give each column its own paragraph,
+        // keeping inline runs in the same cell until the column changes.
+        private mutating func advance(to target: Int, in cell: TableCell) {
+            while column < target {
+                output.append(NSAttributedString(string: "\n", attributes: [
+                    .paragraphStyle: blockStyle, .font: font(for: typography)
+                ]))
+                column += 1
+                if column < cell.columnCount { startCell(header: cell.isHeader) }
+            }
+        }
+
         mutating func finishTableRow() {
             if let cell {
-                appendSeparators(cell.columnCount - cell.column - 1)
+                advance(to: cell.columnCount, in: cell)
+                row += 1
                 self.cell = nil
             }
         }
@@ -163,10 +209,16 @@ enum Markdown {
         private mutating func startBlock(components: [PresentationIntent.IntentType], cell: TableCell?) {
             let paragraph = NSMutableParagraphStyle()
             paragraph.lineSpacing = 3
+            if blockStyle.textBlocks.first is NSTextTableBlock { paragraph.paragraphSpacingBefore = 10 }
             paragraph.paragraphSpacing = 9
             typography = Typography()
             muted = false
             codeBlock = false
+
+            if let cell {
+                typography.bold = cell.isHeader
+                return
+            }
 
             switch components.first?.kind {
             case .header(let level):
@@ -226,10 +278,6 @@ enum Markdown {
             if codeBlock {
                 indent += 12
             }
-            if let cell {
-                typography.bold = cell.isHeader
-                paragraph.paragraphSpacing = cell.isHeader ? 6 : 3
-            }
             paragraph.headIndent = indent
             paragraph.firstLineHeadIndent = marker.isEmpty ? indent : max(0, indent - CGFloat(marker.count * 8 + 12))
             paragraph.defaultTabInterval = 28
@@ -245,15 +293,6 @@ enum Markdown {
                     .paragraphStyle: paragraph
                 ]))
             }
-        }
-
-        private func appendSeparators(_ count: Int) {
-            guard count > 0 else { return }
-            output.append(NSAttributedString(string: String(repeating: "  │  ", count: count), attributes: [
-                .font: NSFont.systemFont(ofSize: 13),
-                .foregroundColor: NSColor.secondaryLabelColor,
-                .paragraphStyle: blockStyle
-            ]))
         }
 
         private mutating func font(for style: Typography) -> NSFont {
