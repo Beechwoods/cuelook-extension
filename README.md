@@ -8,7 +8,7 @@ Requires macOS 13 Ventura or later on Apple silicon or Intel.
 
 ## Install CueLook
 
-CueLook v1.2.1 is signed with Developer ID and notarised by Apple. The notarisation ticket is attached to the app.
+CueLook v1.2.2 is signed with Developer ID and notarised by Apple. The notarisation ticket is attached to the app.
 
 1. Double-click `CueLook-universal.zip` to extract it.
 2. Move **CueLook.app** to **Applications** or your home Applications folder. Keep the extension inside the app.
@@ -47,7 +47,7 @@ For `.tags`, `.mtags` and `.m-tags` files, CueLook shows each track’s file ref
 
 ### Markdown
 
-CueLook displays `.md`, `.markdown`, `.mdown`, `.mkd`, `.mkdn` and `.mdwn` files as native text with headings, emphasis, lists, quotes, code, native tables and web links. Tables have bold, shaded headers and subtle borders. Text wraps within each cell to keep the columns aligned. Image descriptions stand in for images. HTML stays inert.
+CueLook displays `.md`, `.markdown`, `.mdown`, `.mkd`, `.mkdn` and `.mdwn` files as native text with headings, emphasis, lists, quotes, code, native tables and web links. Tables have bold, shaded headers and lighter grey gridlines in Dark Mode. Text wraps within each cell to keep the columns aligned. Image descriptions stand in for images. HTML stays inert.
 
 ![Room Tone session notes with a block quote, a bulleted list and a code block of track references](docs/screenshots/markdown.png)
 

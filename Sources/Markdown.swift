@@ -173,12 +173,19 @@ enum Markdown {
             output.append(NSAttributedString(string: value, attributes: attributes))
         }
 
+        private static let gridColor = NSColor(name: nil) { appearance in
+            guard appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua else {
+                return .separatorColor
+            }
+            return NSColor(srgbRed: 0.41, green: 0.41, blue: 0.41, alpha: 1)
+        }
+
         private mutating func startCell(header: Bool) {
             let block = NSTextTableBlock(table: table, startingRow: row, rowSpan: 1,
                                         startingColumn: column, columnSpan: 1)
             block.setWidth(5, type: .absoluteValueType, for: .padding)
             block.setWidth(1, type: .absoluteValueType, for: .border)
-            block.setBorderColor(.separatorColor)
+            block.setBorderColor(Self.gridColor)
             if header { block.backgroundColor = .quaternaryLabelColor }
             let paragraph = NSMutableParagraphStyle()
             paragraph.textBlocks = [block]
